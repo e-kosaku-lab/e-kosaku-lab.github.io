@@ -40,6 +40,11 @@ pre.code{max-height:28em;overflow:auto;font-size:.82rem;line-height:1.5;white-sp
     これは、<strong>つぎの一歩</strong>です。まず、いつもの「さぼてんきけい」が動いてから、試してね。<strong>部品を足して、プログラムを、書き込みなおします。</strong>配線は、<strong>おうちの人と一緒に</strong>、やってください。（書き込むと、いつものプログラムは、いったん消えます。<a href="program.html">プログラムのページ</a>から、もう一度、書き込めば、もどります）
   </div>
 
+  <h2 id="demo">こんなふうに動きます</h2>
+  <div class="photos"><figure><img src="images/pack-fumikiri-overview.jpg" alt="ふみきりのプログラムを動かしているところ。ブレッドボードの上に、赤いLED2つ、画面、スピーカーがある。画面には「ふみきり さわってね」と出ている。" loading="lazy"><figcaption>ふみきりの全体。待っているときは、画面に「ふみきり さわってね」と出ます。</figcaption></figure><figure><img src="images/pack-fumikiri-oled.jpg" alt="画面のアップ。遮断機のかかった踏切の絵と、「ふみきり さわってね」の文字。そばに、赤いLED2つと、小さなスピーカー。" loading="lazy"><figcaption>画面のアップ。赤いLEDと、スピーカーも、見えます。</figcaption></figure></div>
+  <figure><video controls loop playsinline preload="metadata" poster="images/pack-fumikiri-touch-poster.jpg" width="960" height="540" style="max-width:100%;height:auto"><source src="videos/pack-fumikiri-touch.mp4" type="video/mp4">動画が見られないときは、<a href="videos/pack-fumikiri-touch.mp4">こちら</a>から開いてください。</video><figcaption>ワイヤーをさわると、赤いLEDが光って、遮断機が下りて、「カン、カン」と鳴ります（約10秒。音が出ます）。動画では、画面に横じまが見えることがありますが、カメラの影響です。</figcaption></figure>
+  <figure><video controls loop playsinline preload="metadata" poster="images/pack-fumikiri-train-poster.jpg" width="960" height="540" style="max-width:100%;height:auto"><source src="videos/pack-fumikiri-train.mp4" type="video/mp4">動画が見られないときは、<a href="videos/pack-fumikiri-train.mp4">こちら</a>から開いてください。</video><figcaption>電車が通るところ（約12秒。音が出ます）。</figcaption></figure>
+
   <h2 id="parts">必要な部品（キットのほかに）</h2>
   <div class="tablewrap">
     <table>
@@ -61,6 +66,8 @@ pre.code{max-height:28em;overflow:auto;font-size:.82rem;line-height:1.5;white-sp
     <div class="scrollx"><img src="images/fumikiri-wiring.svg" width="1040" height="1095" alt="ふみきりの配線図。ブレッドボードの上に、ESP32、画面、アンプ、LED2個、抵抗2本があり、13本のワイヤーでつながっている。" loading="lazy"></div>
     <figcaption>ふみきりの配線図（ブレッドボードを上から見たところ）。スマホでは、横にずらして見られます。<a href="images/fumikiri-wiring.svg" target="_blank" rel="noopener">図を大きく開く</a></figcaption>
   </figure>
+  <div class="photos"><figure><img src="images/pack-fumikiri-wiring-left.jpg" alt="実際の配線。ブレッドボードの上に、画面、赤いLED2つ、アンプ、たくさんのワイヤーがある。" loading="lazy"><figcaption>実際の配線（左から）。画面とアンプが、ブレッドボードの左はしに、あります。</figcaption></figure><figure><img src="images/pack-fumikiri-amp-wiring.jpg" alt="実際の配線。アンプの足に、ワイヤーが、ぎゅうぎゅうに、さしてある。" loading="lazy"><figcaption>実際の配線（アンプのまわり）。せまいので、ワイヤーが、ごちゃごちゃします。ゆっくり、1本ずつ、さしましょう。</figcaption></figure></div>
+
 
   <h3>つなぐ順番</h3>
   <ol class="steps">
@@ -123,6 +130,7 @@ pre.code{max-height:28em;overflow:auto;font-size:.82rem;line-height:1.5;white-sp
   </div>
   <p>ワイヤーの、さわる場所の先（金属の部分）は、<strong>どこにもつながず</strong>、あけておきます。ここを、<strong>さわります</strong>。くわしくは、<a href="touch.html">タッチ版のページ</a>と同じです。</p>
   <h3>スピーカー</h3>
+  <div class="photos"><figure><img src="images/pack-amp-closeup.jpg" alt="アンプの基板。ねじ端子に、スピーカーの赤と黒の線がつながっている。足の文字は、LRC、BCLK、DIN、GAIN、SD、GND、Vin。" loading="lazy"><figcaption>アンプ。ねじ端子に、スピーカーの2本の線を、つないでいます。足の文字（LRC・BCLK・DIN・GAIN・SD・GND・Vin）を見て、さします。</figcaption></figure><figure><img src="images/pack-speaker.jpg" alt="小さな丸いスピーカーと、赤と黒の線。" loading="lazy"><figcaption>小さなスピーカー（10mmくらい）。赤と黒の線を、アンプのねじ端子に、つなぎます。</figcaption></figure></div>
   <p>スピーカーの2本の線を、アンプの<strong>ねじ端子（＋と−）</strong>に、つなぎます。小さい（10mmくらい）スピーカーで、だいじょうぶです。</p>
   <p>アンプは、ブレッドボードに、さす代わりに、メスつきのワイヤーで、つないでも、かまいません。<strong>場所がせまいときは、アンプを、ブレッドボードの外に置いて、メスつきのワイヤーで、つなぐ</strong>と、らくです。</p>
 
