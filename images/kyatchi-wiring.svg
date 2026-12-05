@@ -564,47 +564,47 @@
 <rect x="239" y="546" width="8" height="8" fill="#222"/>
 <text transform="translate(239,560) rotate(90)" font-size="12" fill="#fff">SDA</text>
 <text x="201.0" y="782" text-anchor="middle" font-size="15" font-weight="700" fill="#10366a">画面（OLED）</text>
-<path d="M411.0 242.0 Q251.8 316.6 159.0 466.0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/><path d="M411.0 242.0 Q251.8 316.6 159.0 466.0" fill="none" stroke="#222222" stroke-width="5.5" stroke-linecap="round"/>
-<path d="M411.0 550.0 Q285.0 545.5 187.0 466.0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/><path d="M411.0 550.0 Q285.0 545.5 187.0 466.0" fill="none" stroke="#d62828" stroke-width="5.5" stroke-linecap="round"/>
-<path d="M467.0 242.0 Q287.9 294.2 215.0 466.0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/><path d="M467.0 242.0 Q287.9 294.2 215.0 466.0" fill="none" stroke="#2a9d44" stroke-width="5.5" stroke-linecap="round"/>
-<path d="M551.0 242.0 Q344.1 281.2 243.0 466.0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/><path d="M551.0 242.0 Q344.1 281.2 243.0 466.0" fill="none" stroke="#e6c200" stroke-width="5.5" stroke-linecap="round"/>
-<path d="M187.0 494.0 Q188.2 343.6 299.0 242.0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/><path d="M187.0 494.0 Q188.2 343.6 299.0 242.0" fill="none" stroke="#ff8a00" stroke-width="5.5" stroke-linecap="round"/>
-<path d="M159.0 494.0 Q151.0 339.6 271.0 242.0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/><path d="M159.0 494.0 Q151.0 339.6 271.0 242.0" fill="none" stroke="#9a9a9a" stroke-width="5.5" stroke-linecap="round"/>
-<path d="M215.0 494.0 Q179.3 362.5 243.0 242.0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/><path d="M215.0 494.0 Q179.3 362.5 243.0 242.0" fill="none" stroke="#1e88e5" stroke-width="5.5" stroke-linecap="round"/>
-<path d="M243.0 494.0 Q159.4 375.7 215.0 242.0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/><path d="M243.0 494.0 Q159.4 375.7 215.0 242.0" fill="none" stroke="#7b3fb0" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M411.0 242.0 Q249.6 332.6 159.0 494.0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/><path d="M411.0 242.0 Q249.6 332.6 159.0 494.0" fill="none" stroke="#222222" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M411.0 550.0 Q289.3 560.8 187.0 494.0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/><path d="M411.0 550.0 Q289.3 560.8 187.0 494.0" fill="none" stroke="#d62828" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M467.0 242.0 Q284.4 311.4 215.0 494.0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/><path d="M467.0 242.0 Q284.4 311.4 215.0 494.0" fill="none" stroke="#2a9d44" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M551.0 242.0 Q340.0 298.3 243.0 494.0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/><path d="M551.0 242.0 Q340.0 298.3 243.0 494.0" fill="none" stroke="#e6c200" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M187.0 466.0 Q189.3 327.2 299.0 242.0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/><path d="M187.0 466.0 Q189.3 327.2 299.0 242.0" fill="none" stroke="#ff8a00" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M159.0 466.0 Q152.4 322.7 271.0 242.0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/><path d="M159.0 466.0 Q152.4 322.7 271.0 242.0" fill="none" stroke="#9a9a9a" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M215.0 466.0 Q179.4 347.8 243.0 242.0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/><path d="M215.0 466.0 Q179.4 347.8 243.0 242.0" fill="none" stroke="#1e88e5" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M243.0 466.0 Q159.5 362.7 215.0 242.0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/><path d="M243.0 466.0 Q159.5 362.7 215.0 242.0" fill="none" stroke="#7b3fb0" stroke-width="5.5" stroke-linecap="round"/>
 <rect x="40" y="818" width="26" height="10" rx="3" fill="#222222" stroke="#555"/>
-<text x="74" y="828" font-size="13" fill="#222">黒：ESP32 GND → OLED GND の列（a19 → g28）</text>
+<text x="74" y="828" font-size="13" fill="#222">黒：ESP32 GND → OLED GND の列（a19 → h28）</text>
 <rect x="40" y="844" width="26" height="10" rx="3" fill="#d62828" stroke="#555"/>
-<text x="74" y="854" font-size="13" fill="#222">赤：ESP32 3V3 → OLED VDD の列（j19 → g27）</text>
+<text x="74" y="854" font-size="13" fill="#222">赤：ESP32 3V3 → OLED VDD の列（j19 → h27）</text>
 <rect x="40" y="870" width="26" height="10" rx="3" fill="#2a9d44" stroke="#555"/>
-<text x="74" y="880" font-size="13" fill="#222">緑：ESP32 D22 → OLED SCK の列（a17 → g26）</text>
+<text x="74" y="880" font-size="13" fill="#222">緑：ESP32 D22 → OLED SCK の列（a17 → h26）</text>
 <rect x="40" y="896" width="26" height="10" rx="3" fill="#e6c200" stroke="#555"/>
-<text x="74" y="906" font-size="13" fill="#222">黄：ESP32 D21 → OLED SDA の列（a14 → g25）</text>
+<text x="74" y="906" font-size="13" fill="#222">黄：ESP32 D21 → OLED SDA の列（a14 → h25）</text>
 <rect x="540" y="818" width="26" height="10" rx="3" fill="#ff8a00" stroke="#555"/>
-<text x="574" y="828" font-size="13" fill="#222">オレンジ：OLED VDD の列 → MPU VCC（h27 → a23）</text>
+<text x="574" y="828" font-size="13" fill="#222">オレンジ：OLED VDD の列 → MPU VCC（g27 → a23）</text>
 <rect x="540" y="844" width="26" height="10" rx="3" fill="#9a9a9a" stroke="#555"/>
-<text x="574" y="854" font-size="13" fill="#222">灰：OLED GND の列 → MPU GND（h28 → a24）</text>
+<text x="574" y="854" font-size="13" fill="#222">灰：OLED GND の列 → MPU GND（g28 → a24）</text>
 <rect x="540" y="870" width="26" height="10" rx="3" fill="#1e88e5" stroke="#555"/>
-<text x="574" y="880" font-size="13" fill="#222">青：OLED SCK の列 → MPU SCL（h26 → a25）</text>
+<text x="574" y="880" font-size="13" fill="#222">青：OLED SCK の列 → MPU SCL（g26 → a25）</text>
 <rect x="540" y="896" width="26" height="10" rx="3" fill="#7b3fb0" stroke="#555"/>
-<text x="574" y="906" font-size="13" fill="#222">紫：OLED SDA の列 → MPU SDA（h25 → a26）</text>
+<text x="574" y="906" font-size="13" fill="#222">紫：OLED SDA の列 → MPU SDA（g25 → a26）</text>
 <text x="40" y="945" font-size="13" fill="#333">・OLEDは、さいしょの図と同じ場所（j25〜j28）。MPU6050は、c23〜c30にさす（c23がVCC）。ワイヤーは、OLEDの同じ列の、べつの穴にさす。</text>
 <text x="40" y="967" font-size="13" fill="#333">・OLEDとMPU6050は、同じ線（SCL・SDA）を分け合う。アドレスは、OLED＝0x3C、MPU6050＝0x68。</text>
 <text x="965" y="122" text-anchor="end" font-size="15" font-weight="700" fill="#333">ESP32ボード（NodeMCU-32S）　アンテナ＝左、USB＝右</text>
 <rect x="404" y="235" width="14" height="14" rx="2" fill="#222222" stroke="#fff" stroke-width="3"/><rect x="404" y="235" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
-<rect x="152" y="459" width="14" height="14" rx="2" fill="#222222" stroke="#fff" stroke-width="3"/><rect x="152" y="459" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
+<rect x="152" y="487" width="14" height="14" rx="2" fill="#222222" stroke="#fff" stroke-width="3"/><rect x="152" y="487" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
 <rect x="404" y="543" width="14" height="14" rx="2" fill="#d62828" stroke="#fff" stroke-width="3"/><rect x="404" y="543" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
-<rect x="180" y="459" width="14" height="14" rx="2" fill="#d62828" stroke="#fff" stroke-width="3"/><rect x="180" y="459" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
+<rect x="180" y="487" width="14" height="14" rx="2" fill="#d62828" stroke="#fff" stroke-width="3"/><rect x="180" y="487" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
 <rect x="460" y="235" width="14" height="14" rx="2" fill="#2a9d44" stroke="#fff" stroke-width="3"/><rect x="460" y="235" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
-<rect x="208" y="459" width="14" height="14" rx="2" fill="#2a9d44" stroke="#fff" stroke-width="3"/><rect x="208" y="459" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
+<rect x="208" y="487" width="14" height="14" rx="2" fill="#2a9d44" stroke="#fff" stroke-width="3"/><rect x="208" y="487" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
 <rect x="544" y="235" width="14" height="14" rx="2" fill="#e6c200" stroke="#fff" stroke-width="3"/><rect x="544" y="235" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
-<rect x="236" y="459" width="14" height="14" rx="2" fill="#e6c200" stroke="#fff" stroke-width="3"/><rect x="236" y="459" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
-<rect x="180" y="487" width="14" height="14" rx="2" fill="#ff8a00" stroke="#fff" stroke-width="3"/><rect x="180" y="487" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
+<rect x="236" y="487" width="14" height="14" rx="2" fill="#e6c200" stroke="#fff" stroke-width="3"/><rect x="236" y="487" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
+<rect x="180" y="459" width="14" height="14" rx="2" fill="#ff8a00" stroke="#fff" stroke-width="3"/><rect x="180" y="459" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
 <rect x="292" y="235" width="14" height="14" rx="2" fill="#ff8a00" stroke="#fff" stroke-width="3"/><rect x="292" y="235" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
-<rect x="152" y="487" width="14" height="14" rx="2" fill="#9a9a9a" stroke="#fff" stroke-width="3"/><rect x="152" y="487" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
+<rect x="152" y="459" width="14" height="14" rx="2" fill="#9a9a9a" stroke="#fff" stroke-width="3"/><rect x="152" y="459" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
 <rect x="264" y="235" width="14" height="14" rx="2" fill="#9a9a9a" stroke="#fff" stroke-width="3"/><rect x="264" y="235" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
-<rect x="208" y="487" width="14" height="14" rx="2" fill="#1e88e5" stroke="#fff" stroke-width="3"/><rect x="208" y="487" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
+<rect x="208" y="459" width="14" height="14" rx="2" fill="#1e88e5" stroke="#fff" stroke-width="3"/><rect x="208" y="459" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
 <rect x="236" y="235" width="14" height="14" rx="2" fill="#1e88e5" stroke="#fff" stroke-width="3"/><rect x="236" y="235" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
-<rect x="236" y="487" width="14" height="14" rx="2" fill="#7b3fb0" stroke="#fff" stroke-width="3"/><rect x="236" y="487" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
+<rect x="236" y="459" width="14" height="14" rx="2" fill="#7b3fb0" stroke="#fff" stroke-width="3"/><rect x="236" y="459" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
 <rect x="208" y="235" width="14" height="14" rx="2" fill="#7b3fb0" stroke="#fff" stroke-width="3"/><rect x="208" y="235" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
 </svg>

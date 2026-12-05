@@ -1862,27 +1862,27 @@ void loop() {
 
   <h3>つなぎかた</h3>
   <p>まず、いつもの「さぼてんきけい」の、センサー（AHT20+BMP280）と、そのワイヤーを、はずします。画面は、さしたままです。MPU6050は、ブレッドボードの <strong>c23〜c30</strong> に、さします（VCCのピンが、23の列）。</p>
-  <p><strong>①ESP32 → 画面の列</strong>（画面のピンのさしてある列の、<strong>g行</strong>の穴に、さす）</p>
+  <p><strong>①ESP32 → 画面の列</strong>（画面のピンのさしてある列の、<strong>h行</strong>の穴に、さす）</p>
   <div class="tablewrap">
     <table>
       <thead><tr><th>ESP32の穴</th><th>→</th><th>画面の列</th><th>ブレッドボードの穴</th></tr></thead>
       <tbody>
-        <tr><td class="nw">GND（a19）</td><td>→</td><td>GND</td><td>g28</td></tr>
-        <tr><td class="nw">3V3（j19）</td><td>→</td><td>VDD</td><td>g27</td></tr>
-        <tr><td class="nw">D22（a17）</td><td>→</td><td>SCK</td><td>g26</td></tr>
-        <tr><td class="nw">D21（a14）</td><td>→</td><td>SDA</td><td>g25</td></tr>
+        <tr><td class="nw">GND（a19）</td><td>→</td><td>GND</td><td>h28</td></tr>
+        <tr><td class="nw">3V3（j19）</td><td>→</td><td>VDD</td><td>h27</td></tr>
+        <tr><td class="nw">D22（a17）</td><td>→</td><td>SCK</td><td>h26</td></tr>
+        <tr><td class="nw">D21（a14）</td><td>→</td><td>SDA</td><td>h25</td></tr>
       </tbody>
     </table>
   </div>
-  <p><strong>②画面の列 → MPU6050</strong>（画面の列の、<strong>h行</strong>の穴から、MPU6050の列の、<strong>a行</strong>の穴へ）</p>
+  <p><strong>②画面の列 → MPU6050</strong>（画面の列の、<strong>g行</strong>の穴から、MPU6050の列の、<strong>a行</strong>の穴へ）</p>
   <div class="tablewrap">
     <table>
       <thead><tr><th>画面の列</th><th>→</th><th>MPU6050のピン</th><th>ブレッドボードの穴</th></tr></thead>
       <tbody>
-        <tr><td class="nw">VDD（h27）</td><td>→</td><td>VCC</td><td>a23</td></tr>
-        <tr><td class="nw">GND（h28）</td><td>→</td><td>GND</td><td>a24</td></tr>
-        <tr><td class="nw">SCK（h26）</td><td>→</td><td>SCL</td><td>a25</td></tr>
-        <tr><td class="nw">SDA（h25）</td><td>→</td><td>SDA</td><td>a26</td></tr>
+        <tr><td class="nw">VDD（g27）</td><td>→</td><td>VCC</td><td>a23</td></tr>
+        <tr><td class="nw">GND（g28）</td><td>→</td><td>GND</td><td>a24</td></tr>
+        <tr><td class="nw">SCK（g26）</td><td>→</td><td>SCL</td><td>a25</td></tr>
+        <tr><td class="nw">SDA（g25）</td><td>→</td><td>SDA</td><td>a26</td></tr>
       </tbody>
     </table>
   </div>
