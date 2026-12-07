@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>さぼてんキャッチを作る｜でんき工作研究室</title>
+<meta name="description" content="ボードをかたむけて、おちてくるしずくをうけとめる「さぼてんキャッチ」のプログラムと、配線の説明です。傾きセンサー（MPU6050）を足します。コピーして貼るだけで書き込めます。">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+pre.code{max-height:28em;overflow:auto;font-size:.82rem;line-height:1.5;white-space:pre}
+.copybar{position:sticky;top:0;z-index:2;background:var(--bg,#fff);padding:6px 0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><canvas class="sabo xs" data-face="kaiteki" aria-hidden="true"></canvas><span class="brand-text">でんき工作研究室<small>e-kosaku-lab</small></span></a>
+    <nav class="main" aria-label="メインメニュー">
+      <ul>
+        <li><a href="index.html">トップ</a></li>
+        <li><a href="manual.html">説明書</a></li>
+        <li><a href="parents.html">おうちの人へ</a></li>
+        <li><a href="next.html">つぎの一歩</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+  <div class="hero">
+    <canvas class="sabo l" data-face="kaiteki" role="img" aria-label="サボテンのキャラクター、さぼてんきくん"></canvas>
+    <h1>さぼてんキャッチを作る</h1>
+  </div>
+  <p class="lead">ボードを<strong>かたむけて</strong>遊ぶゲームです。「ふみきり」「ドレミ」と同じ、<strong>つぎの一歩</strong>の、追加版のプログラムです。</p>
+
+  <div class="note">
+    まず、いつもの「さぼてんきけい」が動いてから、試してね。ボードには、ここの<strong>プログラムを、書き込みなおします</strong>。（書き込むと、いつものプログラムは、いったん消えます。<a href="program.html">プログラムのページ</a>から、もう一度、書き込めば、もどります）
+  </div>
+
+  <h2 id="about">どんなゲーム？</h2>
+  <p>上から、<strong>しずく</strong>が、おちてきます。ボードを<strong>左右にかたむけて</strong>、さぼてんきくんを動かして、うけとめます。<strong>30秒</strong>で、いくつ、とれるかな？ 傾きを知るセンサー（<strong>MPU6050</strong>）を、足します。ワイヤーは、さわりません。</p>
+  <div class="photos"><figure><img src="images/kyatchi-all.jpg" width="1200" height="900" alt="さぼてんキャッチを動かしているところ。ブレッドボードに、画面と、傾きセンサーがついている。" loading="lazy"><figcaption>全体。画面の下に、小さな青い基板（傾きセンサー）が、ついています。</figcaption></figure><figure><img src="images/kyatchi-play-1.jpg" width="1200" height="900" alt="ゲーム中の画面。上からしずくがおちてきて、下でさぼてんきくんが受けとめようとしている。" loading="lazy"><figcaption>あそんでいるところ。</figcaption></figure></div>
+  <figure><video controls loop playsinline preload="metadata" poster="images/kyatchi-play-poster.jpg" width="1280" height="720" style="max-width:100%;height:auto"><source src="videos/kyatchi-play.mp4" type="video/mp4">動画が見られないときは、<a href="videos/kyatchi-play.mp4">こちら</a>から開いてください。</video><figcaption>ボードをかたむけて、しずくをうけとめます（約15秒。音は出ません）。</figcaption></figure>
+
+  <h3>ひつようなもの</h3>
+  <ul>
+    <li>さぼてんきけい（ボードと画面）</li>
+    <li><strong>傾きセンサー MPU6050（GY-521 というモジュール）</strong> 1こ</li>
+    <li>ジャンパーワイヤー 8本（ESP32から、画面の列へ 4本。画面の列から、センサーへ 4本）</li>
+  </ul>
+  <div class="note">画面（OLED）と傾きセンサーは、どちらも、<strong>同じ2本の線（SDAとSCL）</strong>を、わけて使います。なので、センサーのワイヤーは、ボードにではなく、<strong>画面をさした列</strong>から、つなぎます。画面は、<strong>いつもの場所（j25〜j28）にさしたまま</strong>です。</div>
+
+  <h3>つなぎかた</h3>
+  <p>まず、いつもの「さぼてんきけい」の、センサー（AHT20+BMP280）と、そのワイヤーを、はずします。画面は、さしたままです。MPU6050は、ブレッドボードの <strong>c23〜c30</strong> に、さします（VCCのピンが、23の列）。</p>
+  <p><strong>①ESP32 → 画面の列</strong>（画面のピンのさしてある列の、<strong>h行</strong>の穴に、さす）</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>ESP32の穴</th><th>→</th><th>画面の列</th><th>ブレッドボードの穴</th></tr></thead>
+      <tbody>
+        <tr><td class="nw">GND（a19）</td><td>→</td><td>GND</td><td>h28</td></tr>
+        <tr><td class="nw">3V3（j19）</td><td>→</td><td>VDD</td><td>h27</td></tr>
+        <tr><td class="nw">D22（a17）</td><td>→</td><td>SCK</td><td>h26</td></tr>
+        <tr><td class="nw">D21（a14）</td><td>→</td><td>SDA</td><td>h25</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>②画面の列 → MPU6050</strong>（画面の列の、<strong>g行</strong>の穴から、MPU6050の列の、<strong>a行</strong>の穴へ）</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>画面の列</th><th>→</th><th>MPU6050のピン</th><th>ブレッドボードの穴</th></tr></thead>
+      <tbody>
+        <tr><td class="nw">VDD（g27）</td><td>→</td><td>VCC</td><td>a23</td></tr>
+        <tr><td class="nw">GND（g28）</td><td>→</td><td>GND</td><td>a24</td></tr>
+        <tr><td class="nw">SCK（g26）</td><td>→</td><td>SCL</td><td>a25</td></tr>
+        <tr><td class="nw">SDA（g25）</td><td>→</td><td>SDA</td><td>a26</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>MPU6050の、そのほかのピン（XDA・XCL・AD0・INT）は、どこにもつなぎません。</p>
+  <figure>
+    <div class="scrollx"><img src="images/kyatchi-wiring.svg" width="1040" height="1021" alt="さぼてんキャッチの配線図。画面は、いつもの場所にさしたまま。ESP32から、画面の列へ4本、画面の列から、ブレッドボード上のMPU6050へ4本、ワイヤーがつながっている。" loading="lazy"></div>
+    <figcaption>さぼてんキャッチの配線図。<strong>USBケーブルは、はずしてから</strong>、つなぎます。</figcaption>
+  </figure>
+
+  <h3>あそびかた</h3>
+  <ol class="steps">
+    <li>電源を入れると、「ふるとスタート」と出ます。ボードを、<strong>ふって</strong>、スタート。</li>
+    <li>ボードを、<strong>左右にかたむける</strong>と、さぼてんきくんが、動きます。</li>
+    <li>30秒たつと、おしまい。てんすうが出ます。</li>
+  </ol>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>おちてくるもの</th><th>てんすう</th><th>ようす</th></tr></thead>
+      <tbody>
+        <tr><td class="nw">しずく</td><td>1てん</td><td>ふつうの、おちるはやさ</td></tr>
+        <tr><td class="nw">きんいろのしずく</td><td>3てん</td><td><strong>はやい！</strong></td></tr>
+        <tr><td class="nw">いし</td><td>−1てん</td><td>よけてね</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li>いちばんいい記録は、ボードの中に、のこります。電源を切っても、のこります。</li>
+    <li>センサーが、つながっていないと、「センサーが みつからないよ」と出ます。つなぎかたを、見なおしてね。</li>
+  </ul>
+  <h3>うまく動かないとき</h3>
+  <ul>
+    <li><strong>かたむけた方と、反対に動く</strong>：<code>TILT_SIGN</code> を、<code>-1</code> と <code>1</code> で、入れかえます。</li>
+    <li><strong>前後にかたむけたときに動く</strong>：<code>TILT_AXIS</code> を、<code>0</code> と <code>1</code> で、入れかえます。（センサーを、さす向きで、かわります）</li>
+    <li>プログラムの数字は、わたしの、つなぎかた（上の図）で、ちょうど動くように、してあります。</li>
+  </ul>
+  <h3>かえてみよう</h3>
+  <ul>
+    <li><code>GAME_MS</code>：ゲームの時間。30000（30秒）を、60000にしてみよう。</li>
+    <li><code>CATCH_W</code>：さぼてんきくんの、うけとめる、はば。大きいと、かんたんになります。</li>
+    <li><code>TILT_MAX</code>：どのくらい、かたむけたら、はしまで動くか。小さいと、少しの傾きで、動きます。</li>
+    <li><code>SHAKE_G</code>：ふってスタートするときの、ふり方の強さ。</li>
+  </ul>
+  <details>
+    <summary>さぼてんキャッチのプログラムを、ひらく</summary>
+    <div>
+      <div class="copybar"><button type="button" class="btn copy-btn" data-copy="code-kyatchi">さぼてんキャッチをコピーする</button></div>
+<pre class="code"><code id="code-kyatchi">// さぼてんキャッチ（ESP32 + 0.96インチOLED + かたむきセンサー MPU6050）
+//
+// 「さぼてんきけい」の、追加パックの プログラムです。
+// ボードを かたむけて、さぼてんきくんを 左右に うごかします。上から おちてくる「しずく」を キャッチ！
+// 30びょうで、いくつ キャッチできるかな？ ワイヤーは いりません。
+// かたむきを はかる 部品（MPU6050、GY-521 という 基板）を、OLEDと おなじ 線に つなぎます。
+//
+// このプログラムは Wi-Fi / Bluetooth を一切使いません（WiFi.h などを読み込んでいません）。
+// ライブラリは、U8g2 だけです（MPU6050は、Wire で 直接 よみます）。
+//
+// 必要なライブラリ: U8g2 （olikraus）
+// ボード設定: ツール → ボード → esp32 → 「ESP32 Dev Module」
+//
+// 配線:
+//   ESP32 3V3     → OLED VDD、MPU6050 VCC
+//   ESP32 GND     → OLED GND、MPU6050 GND
+//   ESP32 GPIO21  → OLED SDA、MPU6050 SDA   （同じ穴の列に さす）
+//   ESP32 GPIO22  → OLED SCK、MPU6050 SCL   （同じ穴の列に さす）
+//   MPU6050 の AD0 は、どこにも つながない（アドレスは 0x68 になります）
+//
+// つかいかた:
+//   ① ボードを ふると スタート。「よーい…」のあと、30びょうの ゲームです。
+//   ② ボードを 左右に かたむけて、さぼてんきくんを うごかし、おちてくる ものを うける。
+//        しずく: 1てん
+//        きんいろの しずく（まるい線の形。はやい！）: 3てん
+//        いし: ー1てん。よけてね
+//   ③ うけそこなっても、ばつは ありません。
+//   ④ 30びょうたつと おしまい。てんすうが 出ます。いちばん いい きろくは、ボードの 中に のこります。
+//   ※ 動きが ぎゃくに なる ときは、下の TILT_SIGN を 1 と -1 で いれかえよう。左右が ちがう（たてに うごく）ときは、TILT_AXIS を 0 と 1 で いれかえよう。
+
+#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+#include &lt;Preferences.h&gt;
+
+// =====================================================================
+//  かえてみよう！（ここから下を書きかえると、ゲームがかわります）
+//  書きかえたら、もう一度「書き込み」ボタン（→）をおしてね。
+// =====================================================================
+
+// ---- ① ゲームを かえてみよう ----
+const unsigned long GAME_MS = 30000;      // ゲームの 時間（ミリ秒）。30000 = 30びょう
+const int CATCH_W = 11;                   // さぼてんきくんの まんなかから、この はば（ドット）いないに おちると うけられる。大きいと かんたん
+const int FALL_MIN = 22;                  // ふつうの しずくの、いちばん おそい はやさ（1びょうに おちる ドット）
+const int FALL_MAX = 34;                  // ふつうの しずくの、いちばん はやい はやさ
+const int GOLD_PERCENT = 15;              // きんいろの しずくが 出る わりあい（%）。はやい！
+const int ROCK_PERCENT = 15;              // いしが 出る わりあい（%）
+const unsigned long SPAWN_MIN_MS = 450;   // つぎの ものが 出るまでの、いちばん みじかい 時間（ミリ秒）
+const unsigned long SPAWN_MAX_MS = 950;   // つぎの ものが 出るまでの、いちばん ながい 時間（ミリ秒）
+
+// ---- ② てんすうを かえてみよう ----
+const int POINT_NORMAL = 1;               // ふつうの しずく
+const int POINT_GOLD = 3;                 // きんいろの しずく
+const int POINT_ROCK = -1;                // いし（マイナスに すると へる）
+const int SCORE_GREAT = 15;               // これより おおいと さぼてんきくんが「てれてれ」
+const int SCORE_GOOD = 8;                 // これより おおいと「にこにこ」。それより すくないと「からから」
+
+// ---- ③ かたむきの ぐあいを かえてみよう ----
+const int TILT_AXIS = 1;                  // 0 = X の かたむきを つかう、1 = Y の かたむきを つかう（センサーの さしかたで かえる。いまは、配線図の さしかたに あわせてある）
+const int TILT_SIGN = -1;                 // 1 か -1。さぼてんきくんが ぎゃくに うごく ときは、1 と -1 を いれかえる
+const float TILT_MAX = 0.45;              // これだけ かたむけると、はしまで いく（1 = まよこ）。小さいと すこし かたむけるだけで うごく
+const float SHAKE_G = 0.8;                // ふったと みなす つよさ。反応しすぎる ときは 大きく、反応しない ときは 小さく
+const unsigned long ANIME_MS = 500;       // さぼてんきくんの 絵の きりかえの間かく（ミリ秒）。50より小さくしないでね
+
+// ---- ④ 0と1で 絵をかえてみよう ----
+// 1 が「光るドット」、0 が「光らないドット」です。1行に16こ、16行あります。
+// 名前のさいごに 2 がついているのが、絵2 です。（交互に出して、動いて見えます）
+
+// かいてき: にこにこ顔の さぼてんきくん
+const char *MARK_KAITEKI[16] = {
+  &quot;0000000110000000&quot;,
+  &quot;0000001111000000&quot;,
+  &quot;0000011111100000&quot;,
+  &quot;0110010110100000&quot;,
+  &quot;0110010110100110&quot;,
+  &quot;0110011111100110&quot;,
+  &quot;0110010110100110&quot;,
+  &quot;0111111001100110&quot;,
+  &quot;0011111111111110&quot;,
+  &quot;0000011111111100&quot;,
+  &quot;0000011111100000&quot;,
+  &quot;0000011111100000&quot;,
+  &quot;0011111111111100&quot;,
+  &quot;0001000000001000&quot;,
+  &quot;0001000000001000&quot;,
+  &quot;0000111111110000&quot;,
+};
+
+// かいてき（絵2）
+const char *MARK_KAITEKI2[16] = {
+  &quot;0000000110000000&quot;,
+  &quot;0000001111000000&quot;,
+  &quot;0000011111100000&quot;,
+  &quot;0000010110100110&quot;,
+  &quot;0110010110100110&quot;,
+  &quot;0110011111100110&quot;,
+  &quot;0110010110100110&quot;,
+  &quot;0110011001111110&quot;,
+  &quot;0111111111111100&quot;,
+  &quot;0011111111100000&quot;,
+  &quot;0000011111100000&quot;,
+  &quot;0000011111100000&quot;,
+  &quot;0011111111111100&quot;,
+  &quot;0001000000001000&quot;,
+  &quot;0001000000001000&quot;,
+  &quot;0000111111110000&quot;,
+};
+
+// じめじめ: じめじめ顔の さぼてんきくん
+const char *MARK_JIMEJIME[16] = {
+  &quot;0100000110000000&quot;,
+  &quot;0011001111000110&quot;,
+  &quot;0000011111101000&quot;,
+  &quot;0011010110100000&quot;,
+  &quot;0110010110101100&quot;,
+  &quot;0110011111100110&quot;,
+  &quot;0110010000100110&quot;,
+  &quot;0111111111100110&quot;,
+  &quot;0011111111111110&quot;,
+  &quot;0000011111111100&quot;,
+  &quot;0000011111100000&quot;,
+  &quot;0000011111100000&quot;,
+  &quot;0011111111111100&quot;,
+  &quot;0001000000001000&quot;,
+  &quot;0001000000001000&quot;,
+  &quot;0000111111110000&quot;,
+};
+
+// じめじめ（絵2）
+const char *MARK_JIMEJIME2[16] = {
+  &quot;1000000110000000&quot;,
+  &quot;0100001111000010&quot;,
+  &quot;0000011111100100&quot;,
+  &quot;0110011111100000&quot;,
+  &quot;0110010110100110&quot;,
+  &quot;0110011111100110&quot;,
+  &quot;0110010000100110&quot;,
+  &quot;0111111111100110&quot;,
+  &quot;0011111111111110&quot;,
+  &quot;0000011111111100&quot;,
+  &quot;0000011111100000&quot;,
+  &quot;0000011111100000&quot;,
+  &quot;0011111111111100&quot;,
+  &quot;0001000000001000&quot;,
+  &quot;0001000000001000&quot;,
+  &quot;0000111111110000&quot;,
+};
+
+// からから: からからで あつそうな さぼてんきくん
+const char *MARK_KARAKARA[16] = {
+  &quot;0000000110001000&quot;,
+  &quot;0010001111000100&quot;,
+  &quot;0100011111101000&quot;,
+  &quot;0010011111100100&quot;,
+  &quot;0100010110100000&quot;,
+  &quot;0000011111111100&quot;,
+  &quot;0011111001111110&quot;,
+  &quot;0111110000100110&quot;,
+  &quot;0110011111100110&quot;,
+  &quot;0110011111100110&quot;,
+  &quot;0110011111100000&quot;,
+  &quot;0000011111100000&quot;,
+  &quot;0011111111111100&quot;,
+  &quot;0001000000001000&quot;,
+  &quot;0001000000001000&quot;,
+  &quot;0000111111110000&quot;,
+};
+
+// からから（絵2）
+const char *MARK_KARAKARA2[16] = {
+  &quot;0000000110000100&quot;,
+  &quot;0100001111001000&quot;,
+  &quot;0010011111100100&quot;,
+  &quot;0100011111101000&quot;,
+  &quot;0010010110100000&quot;,
+  &quot;0000011111111100&quot;,
+  &quot;0011111001111110&quot;,
+  &quot;0111110110100110&quot;,
+  &quot;0110011111100110&quot;,
+  &quot;0110011111100110&quot;,
+  &quot;0110011111100000&quot;,
+  &quot;0000011111100000&quot;,
+  &quot;0011111111111100&quot;,
+  &quot;0001000000001000&quot;,
+  &quot;0001000000001000&quot;,
+  &quot;0000111111110000&quot;,
+};
+
+// いたい！: タッチして、びっくりした さぼてんきくん（絵1）
+const char *MARK_ITAI[16] = {
+  &quot;1000000110000001&quot;,
+  &quot;0100001111000010&quot;,
+  &quot;0000011111100000&quot;,
+  &quot;0110010110100000&quot;,
+  &quot;0110011001100110&quot;,
+  &quot;0110010110100110&quot;,
+  &quot;0110011001100110&quot;,
+  &quot;0111111001100110&quot;,
+  &quot;0011111111111110&quot;,
+  &quot;0000011111111100&quot;,
+  &quot;0000011111100000&quot;,
+  &quot;0000011111100000&quot;,
+  &quot;0011111111111100&quot;,
+  &quot;0001000000001000&quot;,
+  &quot;0001000000001000&quot;,
+  &quot;0000111111110000&quot;,
+};
+
+// いたい！（絵2）
+const char *MARK_ITAI2[16] = {
+  &quot;0100000110000010&quot;,
+  &quot;1000001111000001&quot;,
+  &quot;0000011111100000&quot;,
+  &quot;0110010110100000&quot;,
+  &quot;0110011001100110&quot;,
+  &quot;0110010110100110&quot;,
+  &quot;0110011001100110&quot;,
+  &quot;0111111001100110&quot;,
+  &quot;0011111111111110&quot;,
+  &quot;0000011111111100&quot;,
+  &quot;0000011111100000&quot;,
+  &quot;0000011111100000&quot;,
+  &quot;0011111111111100&quot;,
+  &quot;0001000000001000&quot;,
+  &quot;0001000000001000&quot;,
+  &quot;0000111111110000&quot;,
+};
+
+// えへへ: なでられて、うれしい さぼてんきくん（絵1）
+const char *MARK_TERE[16] = {
+  &quot;0001000110001000&quot;,
+  &quot;0011101111011100&quot;,
+  &quot;0001011111101000&quot;,
+  &quot;0110011111100000&quot;,
+  &quot;0110010110100110&quot;,
+  &quot;0110011111100110&quot;,
+  &quot;0110010110100110&quot;,
+  &quot;0111111001100110&quot;,
+  &quot;0011111111111110&quot;,
+  &quot;0000011111111100&quot;,
+  &quot;0000011111100000&quot;,
+  &quot;0000011111100000&quot;,
+  &quot;0011111111111100&quot;,
+  &quot;0001000000001000&quot;,
+  &quot;0001000000001000&quot;,
+  &quot;0000111111110000&quot;,
+};
+
+// えへへ（絵2）
+const char *MARK_TERE2[16] = {
+  &quot;0000000110000000&quot;,
+  &quot;0001001111001000&quot;,
+  &quot;0000011111100000&quot;,
+  &quot;0110011111100000&quot;,
+  &quot;0110010110100110&quot;,
+  &quot;0110011111100110&quot;,
+  &quot;0110010110100110&quot;,
+  &quot;0111111001100110&quot;,
+  &quot;0011111111111110&quot;,
+  &quot;0000011111111100&quot;,
+  &quot;0000011111100000&quot;,
+  &quot;0000011111100000&quot;,
+  &quot;0011111111111100&quot;,
+  &quot;0001000000001000&quot;,
+  &quot;0001000000001000&quot;,
+  &quot;0000111111110000&quot;,
+};
+
+// =====================================================================
+//  かえてみよう ここまで（ここから下は、なれてきたら読んでみよう）
+// =====================================================================
+
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C display(U8G2_R0, U8X8_PIN_NONE);
+Preferences prefs;
+
+const int MARK_SIZE = 16;
+const int MARK_SCALE = 2;
+
+// ---- 0と1の絵を、画面にかく（scale は 1ドットを 何倍で出すか）----
+void drawMarkS(const char *const mark[], int x, int y, int scale) {
+  for (int row = 0; row &lt; MARK_SIZE; row++) {
+    const char *line = mark[row];
+    for (int col = 0; col &lt; MARK_SIZE &amp;&amp; line[col] != &#x27;\0&#x27;; col++) {
+      if (line[col] == &#x27;1&#x27;) {
+        display.drawBox(x + col * scale, y + row * scale, scale, scale);
+      }
+    }
+  }
+}
+void drawMark(const char *const mark[], int x, int y) {
+  drawMarkS(mark, x, y, MARK_SCALE);
+}
+
+// ---- かたむきセンサー（MPU6050）を、Wire で 直接 よむ ----
+const uint8_t MPU_ADDR = 0x68;
+bool mpuOk = false;
+float tilt = 0;          // かたむき（-1〜1 くらい）。なめらかに した 値
+float accMag = 1.0f;     // いまの 力の 大きさ（1 = じっと している）
+
+bool mpuBegin() {
+  Wire.beginTransmission(MPU_ADDR);
+  Wire.write(0x6B);      // PWR_MGMT_1: ねむりを とく
+  Wire.write(0x00);
+  return Wire.endTransmission() == 0;
+}
+
+bool mpuRead(float &amp;ax, float &amp;ay, float &amp;az) {
+  Wire.beginTransmission(MPU_ADDR);
+  Wire.write(0x3B);      // ACCEL_XOUT_H から 6バイト
+  if (Wire.endTransmission(false) != 0) return false;
+  if (Wire.requestFrom((int)MPU_ADDR, 6) != 6) return false;
+  int16_t x = (Wire.read() &lt;&lt; 8) | Wire.read();
+  int16_t y = (Wire.read() &lt;&lt; 8) | Wire.read();
+  int16_t z = (Wire.read() &lt;&lt; 8) | Wire.read();
+  ax = x / 16384.0f;     // ±2g の とき、16384 が 1g
+  ay = y / 16384.0f;
+  az = z / 16384.0f;
+  return true;
+}
+
+// 毎回 よんで、かたむき と ふりを 更新する。ふったら true
+bool shakeEdge = false;
+unsigned long shakeBlockMs = 0;
+void sensorUpdate(unsigned long now) {
+  shakeEdge = false;
+  float ax, ay, az;
+  if (!mpuRead(ax, ay, az)) return;
+  float v = (TILT_AXIS == 0) ? ax : ay;
+  v = v * TILT_SIGN;
+  tilt = tilt * 0.75f + v * 0.25f;
+  accMag = sqrtf(ax * ax + ay * ay + az * az);
+  if (fabsf(accMag - 1.0f) &gt; SHAKE_G &amp;&amp; now &gt;= shakeBlockMs) {
+    shakeEdge = true;
+    shakeBlockMs = now + 700;     // つづけて 何回も 反応しない ように
+  }
+}
+
+// ---- 画面の きまり ----
+const int FIELD_TOP = 16;                  // 画面の うえの もじ の 下から
+const int CACTUS_Y = 48;                   // さぼてんきくんの うえの 場所（たて）
+const int CACTUS_H = 16;
+const int MAX_ITEM = 6;
+
+// ものの しゅるい
+const int T_DROP = 0;
+const int T_GOLD = 1;
+const int T_ROCK = 2;
+
+struct Item {
+  bool on;
+  float x;
+  float y;
+  float speed;     // 1びょうに おちる ドット
+  int type;
+};
+Item item[MAX_ITEM];
+
+// 状態
+const int S_IDLE = 0;    // はじめの画面
+const int S_READY = 1;   // よーい…
+const int S_PLAY = 2;    // あそんでいる
+const int S_RESULT = 3;  // けっか
+int state = S_IDLE;
+
+unsigned long stateMs = 0;      // この状態に なった とき
+unsigned long lastMs = 0;       // 前の ようすを 見た とき
+unsigned long nextSpawnMs = 0;  // つぎの ものが 出る とき
+unsigned long faceMs = 0;       // さぼてんきくんの かおが かわった とき
+int faceKind = 0;               // 0: ふつう、1: てれてれ、2: いたい
+unsigned long msgMs = 0;        // 「+1」などを 出した とき
+int msgPoint = 0;
+float msgX = 0;
+int score = 0;
+int bestScore = 0;
+bool newBest = false;
+float cactusX = 64;             // さぼてんきくんの まんなか（よこ）
+
+void drawMarkFrame(const char *const a[], const char *const b[], int x, int y, int scale, unsigned long now) {
+  int frame = (now / ANIME_MS) % 2;
+  drawMarkS(frame ? b : a, x, y, scale);
+}
+
+// ものを かく（cx, cy は まんなか）
+void drawItem(int cx, int cy, int type) {
+  if (type == T_ROCK) {
+    // いし
+    display.drawBox(cx - 3, cy - 2, 7, 5);
+    display.drawHLine(cx - 2, cy - 3, 5);
+    display.setDrawColor(0);
+    display.drawPixel(cx - 1, cy - 1);
+    display.setDrawColor(1);
+    return;
+  }
+  if (type == T_GOLD) {
+    // きんいろの しずく（まるい線の形）
+    display.drawTriangle(cx, cy - 6, cx - 3, cy - 1, cx + 3, cy - 1);
+    display.drawCircle(cx, cy + 1, 4, U8G2_DRAW_ALL);
+    display.drawPixel(cx, cy + 1);
+    display.drawPixel(cx + 6, cy - 4);      // きらきら
+    display.drawPixel(cx + 5, cy - 5);
+    display.drawPixel(cx + 7, cy - 5);
+    return;
+  }
+  // ふつうの しずく（ぬりつぶし）
+  display.drawTriangle(cx, cy - 5, cx - 3, cy, cx + 3, cy);
+  display.drawDisc(cx, cy + 2, 3, U8G2_DRAW_ALL);
+}
+
+void spawnItem(unsigned long now, float level) {
+  for (int i = 0; i &lt; MAX_ITEM; i++) {
+    if (item[i].on) continue;
+    Item &amp;it = item[i];
+    it.on = true;
+    it.x = 8 + random(0, 112);
+    it.y = FIELD_TOP;
+    int r = random(0, 100);
+    if (r &lt; ROCK_PERCENT) {
+      it.type = T_ROCK;
+      it.speed = (FALL_MIN + FALL_MAX) / 2.0f;
+    } else if (r &lt; ROCK_PERCENT + GOLD_PERCENT) {
+      it.type = T_GOLD;
+      it.speed = FALL_MAX * 1.7f;
+    } else {
+      it.type = T_DROP;
+      it.speed = FALL_MIN + random(0, FALL_MAX - FALL_MIN + 1);
+    }
+    it.speed *= level;
+    break;
+  }
+  nextSpawnMs = now + SPAWN_MIN_MS + random(0, (long)(SPAWN_MAX_MS - SPAWN_MIN_MS + 1));
+}
+
+void clearItems() {
+  for (int i = 0; i &lt; MAX_ITEM; i++) item[i].on = false;
+}
+
+// ものを うけた（i は、item の 番号。Arduino は 関数の 引数に 自分で 作った 型を 使うと エラーに なる ことが あるので、番号で わたす）
+void caught(int i, unsigned long now) {
+  Item &amp;it = item[i];
+  int pt = (it.type == T_GOLD) ? POINT_GOLD : (it.type == T_ROCK ? POINT_ROCK : POINT_NORMAL);
+  score += pt;
+  if (score &lt; 0) score = 0;
+  msgMs = now;
+  msgPoint = pt;
+  msgX = cactusX;
+  faceMs = now;
+  faceKind = (pt &lt; 0) ? 2 : (pt &gt;= POINT_GOLD ? 1 : 0);
+  it.on = false;
+}
+
+void startGame(unsigned long now) {
+  state = S_READY;
+  stateMs = now;
+  score = 0;
+  newBest = false;
+  faceKind = 0;
+  cactusX = 64;
+  clearItems();
+}
+
+void drawHud(unsigned long now) {
+  char line[24];
+  display.setFont(u8g2_font_b12_t_japanese2);
+  long remain = (long)GAME_MS - (long)(now - stateMs);
+  if (remain &lt; 0) remain = 0;
+  snprintf(line, sizeof(line), &quot;のこり%ld&quot;, (remain + 999) / 1000);
+  display.drawUTF8(0, 12, line);
+  snprintf(line, sizeof(line), &quot;%dてん&quot;, score);
+  int w = display.getUTF8Width(line);
+  display.drawUTF8(128 - w, 12, line);
+}
+
+void drawScreen(unsigned long now) {
+  char line[40];
+  display.clearBuffer();
+  display.setFont(u8g2_font_b12_t_japanese2);
+
+  if (!mpuOk) {
+    display.drawUTF8(0, 13, &quot;センサーが&quot;);
+    display.drawUTF8(0, 29, &quot;みつからないよ&quot;);
+    display.drawUTF8(0, 45, &quot;つなぎかたを&quot;);
+    display.drawUTF8(0, 61, &quot;たしかめてね&quot;);
+  } else if (state == S_IDLE) {
+    drawMarkFrame(MARK_KAITEKI, MARK_KAITEKI2, 96, 4, MARK_SCALE, now);
+    display.drawUTF8(0, 13, &quot;さぼてんキャッチ&quot;);
+    display.drawUTF8(0, 29, &quot;ふると&quot;);
+    display.drawUTF8(0, 45, &quot;スタート!&quot;);
+    snprintf(line, sizeof(line), &quot;ベスト %dてん&quot;, bestScore);
+    display.drawUTF8(0, 62, line);
+  } else if (state == S_READY) {
+    drawMarkS(MARK_KAITEKI, 56, CACTUS_Y, 1);
+    display.drawUTF8(40, 36, &quot;よーい…&quot;);
+  } else if (state == S_PLAY) {
+    const char *const *m = MARK_KAITEKI;
+    const char *const *m2 = MARK_KAITEKI2;
+    if (now - faceMs &lt; 600) {
+      if (faceKind == 1) { m = MARK_TERE; m2 = MARK_TERE2; }
+      else if (faceKind == 2) { m = MARK_ITAI; m2 = MARK_ITAI2; }
+    }
+    drawMarkFrame(m, m2, (int)cactusX - 8, CACTUS_Y, 1, now);
+    for (int i = 0; i &lt; MAX_ITEM; i++) {
+      if (!item[i].on) continue;
+      drawItem((int)item[i].x, (int)item[i].y, item[i].type);
+    }
+    if (now - msgMs &lt; 500 &amp;&amp; msgMs &gt; 0) {
+      snprintf(line, sizeof(line), &quot;%+d&quot;, msgPoint);
+      int tx = (int)msgX + 10;
+      if (tx &gt; 110) tx = (int)msgX - 26;
+      display.drawStr(tx, CACTUS_Y + 10, line);
+    }
+    drawHud(now);
+  } else {
+    // けっか
+    const char *const *m = MARK_KARAKARA;
+    const char *const *m2 = MARK_KARAKARA2;
+    if (score &gt; SCORE_GREAT) { m = MARK_TERE; m2 = MARK_TERE2; }
+    else if (score &gt; SCORE_GOOD) { m = MARK_KAITEKI; m2 = MARK_KAITEKI2; }
+    drawMarkFrame(m, m2, 96, 4, MARK_SCALE, now);
+    display.drawUTF8(0, 13, &quot;おしまい!&quot;);
+    snprintf(line, sizeof(line), &quot;%dてん&quot;, score);
+    display.drawUTF8(0, 32, line);
+    if (newBest) {
+      display.drawUTF8(0, 48, &quot;しんきろく!&quot;);
+    } else {
+      snprintf(line, sizeof(line), &quot;ベスト %dてん&quot;, bestScore);
+      display.drawUTF8(0, 48, line);
+    }
+    display.drawUTF8(0, 62, &quot;ふると もういちど&quot;);
+  }
+  display.sendBuffer();
+}
+
+void setup() {
+  Serial.begin(115200);
+  Wire.begin(21, 22);
+  display.begin();
+  display.setBusClock(400000);
+  display.enableUTF8Print();
+  display.setFont(u8g2_font_b12_t_japanese2);
+
+  mpuOk = mpuBegin();
+  Serial.printf(&quot;MPU6050 %s\n&quot;, mpuOk ? &quot;OK&quot; : &quot;みつかりません&quot;);
+
+  prefs.begin(&quot;kyatchi&quot;, false);
+  bestScore = prefs.getInt(&quot;best&quot;, 0);
+  randomSeed(esp_random() ^ micros());
+  lastMs = millis();
+}
+
+void loop() {
+  unsigned long now = millis();
+  float dt = (now - lastMs) / 1000.0f;
+  lastMs = now;
+
+  if (!mpuOk) {                       // センサーが ないとき: ときどき さがす
+    drawScreen(now);
+    delay(500);
+    mpuOk = mpuBegin();
+    return;
+  }
+  sensorUpdate(now);
+
+  if (state == S_IDLE) {
+    if (shakeEdge) startGame(now);
+  } else if (state == S_READY) {
+    if (now - stateMs &gt;= 1000) {
+      state = S_PLAY;
+      stateMs = now;
+      nextSpawnMs = now + 400;
+      msgMs = 0;
+    }
+  } else if (state == S_PLAY) {
+    // かたむきで、さぼてんきくんを うごかす
+    float t = tilt / TILT_MAX;
+    if (t &gt; 1) t = 1;
+    if (t &lt; -1) t = -1;
+    cactusX = 64 + t * 56;
+
+    float level = 1.0f + 0.5f * (float)(now - stateMs) / (float)GAME_MS;   // だんだん はやく
+    if (now &gt;= nextSpawnMs) spawnItem(now, level);
+    for (int i = 0; i &lt; MAX_ITEM; i++) {
+      Item &amp;it = item[i];
+      if (!it.on) continue;
+      it.y += it.speed * dt;
+      // さぼてんきくんの 高さに 来た とき、よこが ちかければ うけた
+      if (it.y &gt;= CACTUS_Y &amp;&amp; it.y &lt;= CACTUS_Y + CACTUS_H - 4 &amp;&amp; fabsf(it.x - cactusX) &lt;= CATCH_W) {
+        caught(i, now);
+      } else if (it.y &gt; 68) {
+        it.on = false;                // うけそこない（ばつは なし）
+      }
+    }
+    if (now - stateMs &gt;= GAME_MS) {
+      state = S_RESULT;
+      stateMs = now;
+      newBest = false;
+      if (score &gt; bestScore) {
+        bestScore = score;
+        prefs.putInt(&quot;best&quot;, bestScore);
+        newBest = true;
+      }
+      Serial.printf(&quot;けっか %dてん（ベスト %dてん）\n&quot;, score, bestScore);
+    }
+  } else {  // S_RESULT
+    if (shakeEdge &amp;&amp; now - stateMs &gt;= 1500) startGame(now);   // ふると もういちど
+  }
+
+  drawScreen(now);
+  delay(8);
+}
+</code></pre>
+    </div>
+  </details>
+
+  <h2 id="howto">書き込みのやりかた</h2>
+  <ol class="steps">
+    <li>Arduino IDE で、「ファイル」→「新規スケッチ」を選び、はじめから書いてある文字を、ぜんぶ消す。</li>
+    <li>上の「さぼてんキャッチをコピーする」を押して、貼りつける。</li>
+    <li>ボードとポートを選んで、→（書き込み）ボタンを押す。（くわしくは、<a href="program.html#steps">書き込みのやりかた</a>）名前は「kyatchi」などで、保存する。</li>
+  </ol>
+
+  <p><a class="btn" href="next.html">つぎの一歩へ</a> <a class="btn ghost" href="games.html">サイコロ・ゲームのページへ</a></p>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <ul>
+      <li><a href="index.html">トップ</a></li>
+      <li><a href="manual.html">説明書</a></li>
+      <li><a href="parents.html">おうちの人へ</a></li>
+      <li><a href="next.html">つぎの一歩</a></li>
+      <li><a href="index.html#about">このサイトについて</a></li>
+    </ul>
+    <p>学習用の個人制作です。動作や安全についての保証はありません。小さな部品があります。小さなお子さまの誤飲にご注意ください。</p>
+    <p class="foot-sabo"><canvas class="sabo xs" data-face="kaiteki" aria-hidden="true"></canvas><span>&copy; 2026 でんき工作研究室（e-kosaku-lab）</span></p>
+  </div>
+</footer>
+<script src="sabo.js"></script>
+<script src="lightbox.js" defer></script>
+<script>
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.copy-btn'); if(!b) return;
+  var el=document.getElementById(b.getAttribute('data-copy')); if(!el) return;
+  var t=el.textContent, o=b.getAttribute('data-label')||b.textContent; b.setAttribute('data-label',o);
+  function done(m){ b.textContent=m; setTimeout(function(){ b.textContent=o; },3000); }
+  function pick(){ var r=document.createRange(); r.selectNodeContents(el); var s=getSelection(); s.removeAllRanges(); s.addRange(r); done('文字を選びました。Ctrl+C（Macは⌘+C）でコピーしてください'); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ done('コピーしました'); }, pick); } else { pick(); }
+});
+</script>
+</body>
+</html>
