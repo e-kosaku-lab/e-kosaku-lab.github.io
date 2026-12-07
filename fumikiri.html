@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ふみきりを作る｜でんき工作研究室</title>
-<meta name="description" content="ワイヤーをさわると、カンカンと鳴って、LEDが光り、画面で電車が通るふみきりのプログラムと、配線の説明です。">
+<meta name="description" content="ワイヤーをさわると、カンカンと鳴って、警報灯が光り、画面で電車が通るふみきりのプログラムと、配線の説明です。">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
@@ -35,14 +35,14 @@ pre.code{max-height:28em;overflow:auto;font-size:.82rem;line-height:1.5;white-sp
     <canvas class="sabo l" data-face="kaiteki" role="img" aria-label="サボテンのキャラクター、さぼてんきくん"></canvas>
     <h1>ふみきり</h1>
   </div>
-  <p class="lead">ワイヤーをさわると、赤いLEDが交互に光って、「カン、カン」と鳴ります。画面では、しゃだんきが下りて、電車が通ります。たまに、<strong>さぼてんきくん</strong>や、<strong>自分で描いた絵</strong>も通ります。</p>
+  <p class="lead">ワイヤーをさわると、画面の赤い警報灯が交互に光って、ボードの青いLEDも光り、「カン、カン」と鳴ります。画面では、しゃだんきが下りて、電車が通ります。たまに、<strong>さぼてんきくん</strong>や、<strong>自分で描いた絵</strong>も通ります。</p>
   <div class="note">
     これは、<strong>つぎの一歩</strong>です。まず、いつもの「さぼてんきけい」が動いてから、試してね。<strong>部品を足して、プログラムを、書き込みなおします。</strong>配線は、<strong>おうちの人と一緒に</strong>、やってください。（書き込むと、いつものプログラムは、いったん消えます。<a href="program.html">プログラムのページ</a>から、もう一度、書き込めば、もどります）
   </div>
 
   <h2 id="demo">こんなふうに動きます</h2>
-  <div class="photos"><figure><img src="images/pack-fumikiri-overview.jpg" alt="ふみきりのプログラムを動かしているところ。ブレッドボードの上に、赤いLED2つ、画面、スピーカーがある。画面には「ふみきり さわってね」と出ている。" loading="lazy"><figcaption>ふみきりの全体。待っているときは、画面に「ふみきり さわってね」と出ます。</figcaption></figure><figure><img src="images/pack-fumikiri-oled.jpg" alt="画面のアップ。遮断機のかかった踏切の絵と、「ふみきり さわってね」の文字。そばに、赤いLED2つと、小さなスピーカー。" loading="lazy"><figcaption>画面のアップ。赤いLEDと、スピーカーも、見えます。</figcaption></figure></div>
-  <figure><video controls loop playsinline preload="metadata" poster="images/pack-fumikiri-touch-poster.jpg" width="960" height="540" style="max-width:100%;height:auto"><source src="videos/pack-fumikiri-touch.mp4" type="video/mp4">動画が見られないときは、<a href="videos/pack-fumikiri-touch.mp4">こちら</a>から開いてください。</video><figcaption>ワイヤーをさわると、赤いLEDが光って、遮断機が下りて、「カン、カン」と鳴ります（約10秒。音が出ます）。動画では、画面に横じまが見えることがありますが、カメラの影響です。</figcaption></figure>
+  <div class="photos"><figure><img src="images/pack-fumikiri-overview.jpg" alt="ふみきりのプログラムを動かしているところ。ブレッドボードの上に、画面、スピーカーがある。画面には「ふみきり さわってね」と出ている。" loading="lazy"><figcaption>ふみきりの全体。待っているときは、画面に「ふみきり さわってね」と出ます。</figcaption></figure><figure><img src="images/pack-fumikiri-oled.jpg" alt="画面のアップ。遮断機のかかった踏切の絵と、「ふみきり さわってね」の文字。そばに、小さなスピーカー。" loading="lazy"><figcaption>画面のアップ。スピーカーも、見えます。</figcaption></figure></div>
+  <figure><video controls loop playsinline preload="metadata" poster="images/pack-fumikiri-touch-poster.jpg" width="960" height="540" style="max-width:100%;height:auto"><source src="videos/pack-fumikiri-touch.mp4" type="video/mp4">動画が見られないときは、<a href="videos/pack-fumikiri-touch.mp4">こちら</a>から開いてください。</video><figcaption>ワイヤーをさわると、警報灯が光って、遮断機が下りて、「カン、カン」と鳴ります（約10秒。音が出ます）。動画では、画面に横じまが見えることがありますが、カメラの影響です。</figcaption></figure>
   <figure><video controls loop playsinline preload="metadata" poster="images/pack-fumikiri-train-poster.jpg" width="960" height="540" style="max-width:100%;height:auto"><source src="videos/pack-fumikiri-train.mp4" type="video/mp4">動画が見られないときは、<a href="videos/pack-fumikiri-train.mp4">こちら</a>から開いてください。</video><figcaption>電車が通るところ（約12秒。音が出ます）。</figcaption></figure>
 
   <h2 id="parts">必要な部品（キットのほかに）</h2>
@@ -52,43 +52,28 @@ pre.code{max-height:28em;overflow:auto;font-size:.82rem;line-height:1.5;white-sp
       <tbody>
         <tr><td class="nw">アンプ MAX98357A（I2S）</td><td>1</td></tr>
         <tr><td class="nw">小さなスピーカー</td><td>1</td></tr>
-        <tr><td class="nw">赤いLED</td><td>2</td></tr>
-        <tr><td class="nw">220Ωくらいの抵抗</td><td>2</td></tr>
-        <tr><td class="nw">ワイヤー</td><td>13本（キットの10本と、追加パックの10本から、使います）</td></tr>
+        <tr><td class="nw">ワイヤー</td><td>11本（キットの10本と、追加パックの10本から、使います）</td></tr>
       </tbody>
     </table>
   </div>
 
   <h2 id="wire">つなぎかた</h2>
-  <div class="note"><strong>USBケーブルは、はずしてからね。</strong>ブレッドボードは、せまいので、<strong>場所を、いちばんとる「LEDと抵抗」を、先にさします。</strong>そのあと、ワイヤーで、つなぎます。</div>
+  <div class="note"><strong>USBケーブルは、はずしてからね。</strong>ブレッドボードは、せまいので、ふみきりは、<strong>LEDも抵抗も、いりません</strong>。ボードについている青いLEDが、光ります。</div>
 
   <figure>
-    <div class="scrollx"><img src="images/fumikiri-wiring.svg" width="1040" height="1095" alt="ふみきりの配線図。ブレッドボードの上に、ESP32、画面、アンプ、LED2個、抵抗2本があり、13本のワイヤーでつながっている。" loading="lazy"></div>
+    <div class="scrollx"><img src="images/fumikiri-wiring.svg" width="1040" height="1095" alt="ふみきりの配線図。ブレッドボードの上に、ESP32、画面、アンプがあり、11本のワイヤーでつながっている。" loading="lazy"></div>
     <figcaption>ふみきりの配線図（ブレッドボードを上から見たところ）。スマホでは、横にずらして見られます。<a href="images/fumikiri-wiring.svg" target="_blank" rel="noopener">図を大きく開く</a></figcaption>
   </figure>
-  <div class="photos"><figure><img src="images/pack-fumikiri-wiring-left.jpg" alt="実際の配線。ブレッドボードの上に、画面、赤いLED2つ、アンプ、たくさんのワイヤーがある。" loading="lazy"><figcaption>実際の配線（左から）。画面とアンプが、ブレッドボードの左はしに、あります。</figcaption></figure><figure><img src="images/pack-fumikiri-amp-wiring.jpg" alt="実際の配線。アンプの足に、ワイヤーが、ぎゅうぎゅうに、さしてある。" loading="lazy"><figcaption>実際の配線（アンプのまわり）。せまいので、ワイヤーが、ごちゃごちゃします。ゆっくり、1本ずつ、さしましょう。</figcaption></figure></div>
 
 
   <h3>つなぐ順番</h3>
   <ol class="steps">
-    <li><strong>LEDと抵抗を、先に、ブレッドボードにさす。</strong>ESP32は、いつもの向き（USBが右）に、さしておきます。
-      <div class="tablewrap"><table>
-        <thead><tr><th>部品</th><th>さす穴</th></tr></thead>
-        <tbody>
-          <tr><td class="nw">赤LED①（左のランプ）</td><td>＋（足の長い方）が c23、−（短い方）が c27</td></tr>
-          <tr><td class="nw">赤LED②（右のランプ）</td><td>＋が d24、− が d27</td></tr>
-          <tr><td class="nw">抵抗①</td><td>e23 と i22（LED①の ＋と、同じ列から、まん中のみぞを、またぎます）</td></tr>
-          <tr><td class="nw">抵抗②</td><td>e24 と i23（LED②の ＋と、同じ列から）</td></tr>
-        </tbody>
-      </table></div>
-      <strong>抵抗なしでつなぐと、LEDやボードが、こわれることがあります。</strong></li>
-    <li><strong>アンプと画面を、さす。</strong>（アンプは j24〜j30、画面は a27〜a30。下の「アンプと画面を、さす場所」）</li>
-    <li><strong>電気のワイヤーを、つなぐ。</strong>下の表の<strong>1〜4</strong>。（LEDの − は、画面の GND と、同じ27列なので、これで、GNDにつながります）</li>
+    <li><strong>アンプと画面を、さす。</strong>ESP32は、いつもの向き（USBが右）に、さしておきます。（アンプは j24〜j30、画面は a27〜a30。下の「アンプと画面を、さす場所」）</li>
+    <li><strong>電気のワイヤーを、つなぐ。</strong>下の表の<strong>1〜4</strong>。</li>
     <li><strong>画面のワイヤーを、つなぐ。</strong>表の<strong>5・6</strong>。</li>
-    <li><strong>LEDを、ESP32につなぐ。</strong>表の<strong>7・8</strong>。</li>
-    <li><strong>ここで、一度、確かめる。</strong>USBをさして、ふみきりのプログラムを書き込みます。画面が出て、「さわらないでね」のあと、ワイヤーの先をさわれば、<strong>LEDが、かわりばんこに光ります</strong>。（まだ音は出ません。さわるワイヤーは、あとでつなぐので、D14の穴「j8」に、ワイヤーを1本さして、その先を、さわります）</li>
-    <li><strong>アンプを、ESP32につなぐ。</strong>表の<strong>9〜11</strong>。スピーカーを、アンプのねじ端子につなぎます。</li>
-    <li><strong>さわるワイヤーを、2本つなぐ。</strong>表の<strong>12・13</strong>。</li>
+    <li><strong>ここで、一度、確かめる。</strong>USBをさして、ふみきりのプログラムを書き込みます。画面が出て、「さわらないでね」のあと、ワイヤーの先をさわれば、<strong>画面の警報灯と、ボードの青いLEDが、かわりばんこに光ります</strong>。（まだ音は出ません。さわるワイヤーは、あとでつなぐので、D14の穴「j8」に、ワイヤーを1本さして、その先を、さわります）</li>
+    <li><strong>アンプを、ESP32につなぐ。</strong>表の<strong>7〜9</strong>。スピーカーを、アンプのねじ端子につなぎます。</li>
+    <li><strong>さわるワイヤーを、2本つなぐ。</strong>表の<strong>10・11</strong>。</li>
     <li>USBをさして、ワイヤーの先を、さわってみよう。</li>
   </ol>
 
@@ -105,7 +90,7 @@ pre.code{max-height:28em;overflow:auto;font-size:.82rem;line-height:1.5;white-sp
   </div>
   <p>アンプが、下の場所を、使うので、<strong>画面は、上の a27〜a30 に、さし直します</strong>。温度・湿度のセンサーは、使わないので、はずしてください。</p>
 
-  <h3>ワイヤー13本の表</h3>
+  <h3>ワイヤー11本の表</h3>
   <p>穴の番号は、ESP32を、<strong>USBが「1」の側（右）になる向き</strong>にさしたときのものです。ESP32の足は b と i の行に入っているので、すぐ外がわの <strong>a と j の穴</strong>を使います。同じ列の a〜e の穴は、つながっています（f〜j も同じ）。（<a href="manual.html#step1">説明書の配線図</a>と同じ向きです）</p>
   <p>色は、追加パックの10色セット（黒・白・灰・紫・青・緑・黄・オレンジ・赤・茶）に合わせた<strong>目安</strong>です。色をそろえると、まちがえにくくなります。</p>
   <div class="tablewrap">
@@ -118,13 +103,11 @@ pre.code{max-height:28em;overflow:auto;font-size:.82rem;line-height:1.5;white-sp
         <tr><td>4</td><td class="nw"><span style="display:inline-block;width:.9em;height:.9em;background:#222222;border:1px solid #666;border-radius:2px;vertical-align:-.1em;margin-right:.3em"></span>黒</td><td>アンプの GNDの列（g29）</td><td>画面の GND（e27）</td><td>電気（−）を、画面へ</td></tr>
         <tr><td>5</td><td class="nw"><span style="display:inline-block;width:.9em;height:.9em;background:#2a9d44;border:1px solid #666;border-radius:2px;vertical-align:-.1em;margin-right:.3em"></span>緑</td><td>ESP32の D22（a17）</td><td>画面の SCK（e29）</td><td>画面の 時計</td></tr>
         <tr><td>6</td><td class="nw"><span style="display:inline-block;width:.9em;height:.9em;background:#e6c200;border:1px solid #666;border-radius:2px;vertical-align:-.1em;margin-right:.3em"></span>黄</td><td>ESP32の D21（a14）</td><td>画面の SDA（e30）</td><td>画面の データ</td></tr>
-        <tr><td>7</td><td class="nw"><span style="display:inline-block;width:.9em;height:.9em;background:#8b5a2b;border:1px solid #666;border-radius:2px;vertical-align:-.1em;margin-right:.3em"></span>茶</td><td>ESP32の D16（a8）</td><td>抵抗①の足（j22）</td><td>LED①（左のランプ）</td></tr>
-        <tr><td>8</td><td class="nw"><span style="display:inline-block;width:.9em;height:.9em;background:#ff8a00;border:1px solid #666;border-radius:2px;vertical-align:-.1em;margin-right:.3em"></span>オレンジ</td><td>ESP32の D17（a9）</td><td>抵抗②の足（j23）</td><td>LED②（右のランプ）</td></tr>
-        <tr><td>9</td><td class="nw"><span style="display:inline-block;width:.9em;height:.9em;background:#9a9a9a;border:1px solid #666;border-radius:2px;vertical-align:-.1em;margin-right:.3em"></span>灰</td><td>ESP32の D25（j11）</td><td>アンプの LRC（h24）</td><td>音の 左右の ふり分け</td></tr>
-        <tr><td>10</td><td class="nw"><span style="display:inline-block;width:.9em;height:.9em;background:#1e88e5;border:1px solid #666;border-radius:2px;vertical-align:-.1em;margin-right:.3em"></span>青</td><td>ESP32の D26（j10）</td><td>アンプの BCLK（h25）</td><td>音の 時計</td></tr>
-        <tr><td>11</td><td class="nw"><span style="display:inline-block;width:.9em;height:.9em;background:#7b3fb0;border:1px solid #666;border-radius:2px;vertical-align:-.1em;margin-right:.3em"></span>紫</td><td>ESP32の D18（a11）</td><td>アンプの DIN（h26）</td><td>音の データ</td></tr>
-        <tr><td>12</td><td class="nw"><span style="display:inline-block;width:.9em;height:.9em;background:#ffffff;border:1px solid #666;border-radius:2px;vertical-align:-.1em;margin-right:.3em"></span>白</td><td>ESP32の D14（j8）</td><td>さわる場所①（先は、どこにもつながない）</td><td>ふみきりが はじまる</td></tr>
-        <tr><td>13</td><td class="nw"><span style="display:inline-block;width:.9em;height:.9em;background:#8b5a2b;border:1px solid #666;border-radius:2px;vertical-align:-.1em;margin-right:.3em"></span>茶</td><td>ESP32の D27（j9）</td><td>さわる場所②（先は、どこにもつながない）</td><td>さぼてんきくんが 通る</td></tr>
+        <tr><td>7</td><td class="nw"><span style="display:inline-block;width:.9em;height:.9em;background:#9a9a9a;border:1px solid #666;border-radius:2px;vertical-align:-.1em;margin-right:.3em"></span>灰</td><td>ESP32の D25（j11）</td><td>アンプの LRC（h24）</td><td>音の 左右の ふり分け</td></tr>
+        <tr><td>8</td><td class="nw"><span style="display:inline-block;width:.9em;height:.9em;background:#1e88e5;border:1px solid #666;border-radius:2px;vertical-align:-.1em;margin-right:.3em"></span>青</td><td>ESP32の D26（j10）</td><td>アンプの BCLK（h25）</td><td>音の 時計</td></tr>
+        <tr><td>9</td><td class="nw"><span style="display:inline-block;width:.9em;height:.9em;background:#7b3fb0;border:1px solid #666;border-radius:2px;vertical-align:-.1em;margin-right:.3em"></span>紫</td><td>ESP32の D18（a11）</td><td>アンプの DIN（h26）</td><td>音の データ</td></tr>
+        <tr><td>10</td><td class="nw"><span style="display:inline-block;width:.9em;height:.9em;background:#ffffff;border:1px solid #666;border-radius:2px;vertical-align:-.1em;margin-right:.3em"></span>白</td><td>ESP32の D14（j8）</td><td>さわる場所①（先は、どこにもつながない）</td><td>ふみきりが はじまる</td></tr>
+        <tr><td>11</td><td class="nw"><span style="display:inline-block;width:.9em;height:.9em;background:#8b5a2b;border:1px solid #666;border-radius:2px;vertical-align:-.1em;margin-right:.3em"></span>茶</td><td>ESP32の D27（j9）</td><td>さわる場所②（先は、どこにもつながない）</td><td>さぼてんきくんが 通る</td></tr>
       </tbody>
     </table>
   </div>
@@ -139,7 +122,7 @@ pre.code{max-height:28em;overflow:auto;font-size:.82rem;line-height:1.5;white-sp
   <h2 id="use">つかいかた</h2>
   <p>ワイヤーを、ちょんとさわると、ふみきりが、はじまります。</p>
   <ol class="steps">
-    <li>赤いLEDが、かわりばんこに光って、「カン、カン」と鳴る。（画面の警報機も、同じように光る）</li>
+    <li>画面の赤い警報灯が、かわりばんこに光って、「カン、カン」と鳴る。（ボードの青いLEDも、左の警報灯が光るときに、光る）</li>
     <li>しゃだんきが、おりる。</li>
     <li>電車が、通る。たまに、<strong>さぼてんきくん</strong>や、<strong>自分で描いた絵</strong>（はじめは、ハート）も、通る。（電車と同じ数だけ、ならんで通ります）</li>
     <li>しゃだんきが、あがって、おわり。</li>
@@ -163,11 +146,11 @@ pre.code{max-height:28em;overflow:auto;font-size:.82rem;line-height:1.5;white-sp
     <summary>ふみきりのプログラムを、ひらく</summary>
     <div>
       <div class="copybar"><button type="button" class="btn copy-btn" data-copy="code-fumikiri">ふみきりをコピーする</button></div>
-<pre class="code"><code id="code-fumikiri">// さぼてんきくんの ふみきり（ESP32 + 0.96インチOLED + 赤LED2こ + アンプ・スピーカー）
+<pre class="code"><code id="code-fumikiri">// さぼてんきくんの ふみきり（ESP32 + 0.96インチOLED + アンプ・スピーカー）
 //
 // 「さぼてんきけい」の、追加パックの プログラムです。
-// ワイヤーを さわると、ふみきりが「カンカン」と なって、赤いLEDが かわりばんこに 光ります。
-// 画面では しゃだんきが おりて、電車が 通ります。たまに、さぼてんきくんや、
+// ワイヤーを さわると、ふみきりが「カンカン」と なって、画面の 赤い ランプ 2こが かわりばんこに 光り、
+// ボードに ついている 青い LED も、いっしょに 光ります。画面では しゃだんきが おりて、電車が 通ります。たまに、さぼてんきくんや、
 // 0と1で かいた 絵（MY_ART）も 通ります。
 //
 // このプログラムは Wi-Fi / Bluetooth を一切使いません（WiFi.h などを読み込んでいません）。
@@ -176,7 +159,6 @@ pre.code{max-height:28em;overflow:auto;font-size:.82rem;line-height:1.5;white-sp
 // ボード設定: ツール → ボード → esp32 → 「ESP32 Dev Module」
 //
 // 必要な部品（キットのほかに）:
-//   ・赤LED 2こ（それぞれに 220Ω くらいの 抵抗を つなぐ）
 //   ・アンプ MAX98357A モジュール（I2S）と、スピーカー
 //   ・ワイヤー（さわる場所 用）
 //
@@ -185,8 +167,6 @@ pre.code{max-height:28em;overflow:auto;font-size:.82rem;line-height:1.5;white-sp
 //   ESP32 GND     → OLED GND
 //   ESP32 GPIO21  → OLED SDA
 //   ESP32 GPIO22  → OLED SCK
-//   ESP32 GPIO16  → 抵抗 → 赤LED（左）の ＋（足の 長い方）。 LEDの − → GND
-//   ESP32 GPIO17  → 抵抗 → 赤LED（右）の ＋（足の 長い方）。 LEDの − → GND
 //   ESP32 GPIO26  → アンプ BCLK
 //   ESP32 GPIO25  → アンプ LRC
 //   ESP32 GPIO18  → アンプ DIN
@@ -223,7 +203,8 @@ const int WALK_SPEED = 45;       // さぼてんきくんや 絵の はやさ
 const int VOLUME = 4000;                  // 音の 大きさ（0〜20000。大きすぎると ひずみます）
 const int BELL_HZ_A = 760;                // 「カン」の 高さ（Hz）。数字が 大きいほど 高い音
 const int BELL_HZ_B = 760;                // もうひとつの 「カン」の 高さ。ちがう数字（たとえば 640）にすると 高い音・低い音の「カン」「コン」に
-const unsigned long LAMP_MS = 600;        // 光る LED が かわる 間かく（ミリ秒）。「カン」も この間かくで 鳴ります
+const unsigned long LAMP_MS = 600;        // 光る ランプが かわる 間かく（ミリ秒）。「カン」も この間かくで 鳴ります
+const bool USE_BOARD_LED = true;          // ボードの 青い LED も 光らせる（true）か、光らせない（false）か
 
 // ---- ③ しゃだんきを かえてみよう ----
 const unsigned long PRE_MS = 1500;        // なりはじめてから しゃだんきが おりはじめるまで
@@ -470,8 +451,7 @@ U8G2_SSD1306_128X64_NONAME_F_HW_I2C display(U8G2_R0, U8X8_PIN_NONE);
 const int MARK_SIZE = 16;
 const int MARK_SCALE = 2;
 
-const int LED_L = 16;
-const int LED_R = 17;
+const int BOARD_LED = 2;      // ボードに ついている 青い LED（GPIO2）。左の ランプが 光る ときに、光ります
 const int I2S_BCLK = 26;
 const int I2S_LRC = 25;
 const int I2S_DIN = 18;
@@ -824,10 +804,8 @@ void setup() {
   display.enableUTF8Print();
   display.setFont(u8g2_font_b12_t_japanese2);
 
-  pinMode(LED_L, OUTPUT);
-  pinMode(LED_R, OUTPUT);
-  digitalWrite(LED_L, LOW);
-  digitalWrite(LED_R, LOW);
+  pinMode(BOARD_LED, OUTPUT);
+  digitalWrite(BOARD_LED, LOW);
 
   display.clearBuffer();
   display.drawUTF8(0, 30, &quot;ふみきり&quot;);
@@ -863,17 +841,15 @@ void loop() {
     if (now - stMs &gt;= RAISE_MS) { st = ST_IDLE; stMs = now; }
   }
 
-  // ---- LED と 音（なっている間だけ）----
+  // ---- 青い LED と 音（なっている間だけ）----
   if (st == ST_IDLE) {
-    digitalWrite(LED_L, LOW);
-    digitalWrite(LED_R, LOW);
+    digitalWrite(BOARD_LED, LOW);
     lampPhase = -1;
   } else {
     int phase = ((now - alarmStart) / LAMP_MS) % 2;   // かわりばんこ
     if (phase != lampPhase) {      // 光る ほうが かわった しゅんかんに「カン」と たたく
       lampPhase = phase;
-      digitalWrite(LED_L, phase == 0 ? HIGH : LOW);
-      digitalWrite(LED_R, phase == 1 ? HIGH : LOW);
+      digitalWrite(BOARD_LED, (USE_BOARD_LED &amp;&amp; phase == 0) ? HIGH : LOW);
       g_bellHz = (phase == 0) ? BELL_HZ_A : BELL_HZ_B;   // かねを たたく（カーン）
     }
   }
@@ -886,7 +862,7 @@ void loop() {
 
   <h2 id="trouble">うまくいかないとき</h2>
   <ul>
-    <li><strong>LEDが光らない</strong>：LEDの向き（足の長い方が＋）と、抵抗を、たしかめます。ワイヤーの先を、さわってみます。</li>
+    <li><strong>青いLEDが光らない</strong>：ボードの種類によっては、LEDがありません。画面の警報灯は、光ります。プログラムの <code>USE_BOARD_LED</code> が <code>true</code> か、見ます。</li>
     <li><strong>音が出ない</strong>：アンプの配線（BCLK・LRC・DIN・VIN・GND）と、スピーカーの＋−を、たしかめます。<code>VOLUME</code>の数字を、大きくしてみます。シリアルモニター（115200）に「アンプが はじめられません」と出ていないかも、見ます。</li>
     <li><strong>音がひずむ</strong>：<code>VOLUME</code>の数字を、小さくします。</li>
     <li><strong>さわっても反応しない・反応しすぎる</strong>：プログラムの先頭の <code>TOUCH_RATIO</code> の数字を、かえてみます。<strong>反応しすぎる時は 小さく、反応しない時は 大きく</strong>（0.3〜0.9の間）。</li>

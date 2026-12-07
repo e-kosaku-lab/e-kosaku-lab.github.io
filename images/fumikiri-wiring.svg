@@ -569,28 +569,6 @@
 <circle cx="423.0" cy="780" r="46" fill="#2a2a2e" stroke="#000" stroke-width="2"/>
 <circle cx="423.0" cy="780" r="30" fill="#444" stroke="#111"/><circle cx="423.0" cy="780" r="12" fill="#222"/>
 <text x="423.0" y="852" text-anchor="middle" font-size="15" font-weight="700" fill="#333">スピーカー（10mm）</text>
-<line x1="299" y1="378" x2="187" y2="378" stroke="#aaa" stroke-width="4" stroke-linecap="round"/>
-<circle cx="243.0" cy="378" r="12" fill="#e53935" stroke="#7a1010" stroke-width="2"/>
-<text x="243.0" y="383" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">①</text>
-<text x="299" y="369" text-anchor="middle" font-size="12" font-weight="700" fill="#b00">＋</text>
-<text x="187" y="369" text-anchor="middle" font-size="12" font-weight="700" fill="#06c">－</text>
-<rect x="294" y="373" width="10" height="10" rx="2" fill="#aaa" stroke="#555"/>
-<rect x="182" y="373" width="10" height="10" rx="2" fill="#aaa" stroke="#555"/>
-<line x1="271" y1="406" x2="187" y2="406" stroke="#aaa" stroke-width="4" stroke-linecap="round"/>
-<circle cx="229.0" cy="406" r="12" fill="#e53935" stroke="#7a1010" stroke-width="2"/>
-<text x="229.0" y="411" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">②</text>
-<text x="271" y="397" text-anchor="middle" font-size="12" font-weight="700" fill="#b00">＋</text>
-<text x="187" y="397" text-anchor="middle" font-size="12" font-weight="700" fill="#06c">－</text>
-<rect x="266" y="401" width="10" height="10" rx="2" fill="#aaa" stroke="#555"/>
-<rect x="182" y="401" width="10" height="10" rx="2" fill="#aaa" stroke="#555"/>
-<line x1="299" y1="434" x2="327" y2="602" stroke="#aaa" stroke-width="4" stroke-linecap="round"/>
-<g transform="translate(313.0,518.0) rotate(80.53767779197439)"><rect x="-34" y="-8" width="68" height="16" rx="6" fill="#e8c77a" stroke="#8a6a1c"/><rect x="-20" y="-8" width="5" height="16" fill="#c33"/><rect x="-9" y="-8" width="5" height="16" fill="#c33"/><rect x="2" y="-8" width="5" height="16" fill="#9a5a1c"/><rect x="18" y="-8" width="4" height="16" fill="#c9a227"/></g>
-<rect x="294" y="429" width="10" height="10" rx="2" fill="#aaa" stroke="#555"/>
-<rect x="322" y="597" width="10" height="10" rx="2" fill="#aaa" stroke="#555"/>
-<line x1="271" y1="434" x2="299" y2="602" stroke="#aaa" stroke-width="4" stroke-linecap="round"/>
-<g transform="translate(285.0,518.0) rotate(80.53767779197439)"><rect x="-34" y="-8" width="68" height="16" rx="6" fill="#e8c77a" stroke="#8a6a1c"/><rect x="-20" y="-8" width="5" height="16" fill="#c33"/><rect x="-9" y="-8" width="5" height="16" fill="#c33"/><rect x="2" y="-8" width="5" height="16" fill="#9a5a1c"/><rect x="18" y="-8" width="4" height="16" fill="#c9a227"/></g>
-<rect x="266" y="429" width="10" height="10" rx="2" fill="#aaa" stroke="#555"/>
-<rect x="294" y="597" width="10" height="10" rx="2" fill="#aaa" stroke="#555"/>
 <path d="M411.0 630.0 Q242.7 680.7 103.0 574.0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/>
 <path d="M411.0 630.0 Q242.7 680.7 103.0 574.0" fill="none" stroke="#d62828" stroke-width="5.5" stroke-linecap="round"/>
 <path d="M103.0 546.0 Q175.7 512.4 159.0 434.0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/>
@@ -609,10 +587,6 @@
 <path d="M243.0 574.0 Q445.1 661.5 663.0 630.0" fill="none" stroke="#1e88e5" stroke-width="5.5" stroke-linecap="round"/>
 <path d="M215.0 574.0 Q378.7 370.8 635.0 322.0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/>
 <path d="M215.0 574.0 Q378.7 370.8 635.0 322.0" fill="none" stroke="#7b3fb0" stroke-width="5.5" stroke-linecap="round"/>
-<path d="M327.0 630.0 Q455.0 389.5 719.0 322.0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/>
-<path d="M327.0 630.0 Q455.0 389.5 719.0 322.0" fill="none" stroke="#8b5a2b" stroke-width="5.5" stroke-linecap="round"/>
-<path d="M299.0 630.0 Q445.6 413.1 691.0 322.0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/>
-<path d="M299.0 630.0 Q445.6 413.1 691.0 322.0" fill="none" stroke="#ff8a00" stroke-width="5.5" stroke-linecap="round"/>
 <path d="M719.0 630.0 C719.0 700.0 810.0 720.0 810.0 790.0" fill="none" stroke="#555" stroke-width="9" stroke-linecap="round" opacity=".95"/>
 <path d="M719.0 630.0 C719.0 700.0 810.0 720.0 810.0 790.0" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/>
 <rect x="806" y="790" width="8" height="14" rx="1" fill="#c9ccd1" stroke="#555"/>
@@ -627,34 +601,28 @@
 <path d="M171.0 776 C171.0 836 343.0 764 403.0 744" fill="none" stroke="#d62828" stroke-width="4.5" stroke-linecap="round"/>
 <path d="M203.0 776 C203.0 836 383.0 836 443.0 816" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".9"/>
 <path d="M203.0 776 C203.0 836 383.0 836 443.0 816" fill="none" stroke="#222222" stroke-width="4.5" stroke-linecap="round"/>
-<rect x="60" y="883" width="26" height="10" rx="3" fill="#e53935" stroke="#555"/>
-<text x="94" y="893" font-size="13" fill="#222">LED①＝左のランプ、LED②＝右のランプ</text>
+<rect x="60" y="883" width="26" height="10" rx="3" fill="#d62828" stroke="#555"/>
+<text x="94" y="893" font-size="13" fill="#222">赤：3V3 → アンプVIN（j19 → h30）</text>
 <rect x="60" y="909" width="26" height="10" rx="3" fill="#d62828" stroke="#555"/>
-<text x="94" y="919" font-size="13" fill="#222">赤：3V3 → アンプVIN（j19 → h30）</text>
-<rect x="60" y="935" width="26" height="10" rx="3" fill="#d62828" stroke="#555"/>
-<text x="94" y="945" font-size="13" fill="#222">赤：アンプVINの列 → OLED VDD（g30 → e28）</text>
+<text x="94" y="919" font-size="13" fill="#222">赤：アンプVINの列 → OLED VDD（g30 → e28）</text>
+<rect x="60" y="935" width="26" height="10" rx="3" fill="#222222" stroke="#555"/>
+<text x="94" y="945" font-size="13" fill="#222">黒：GND → アンプGND（a19 → h29）</text>
 <rect x="60" y="961" width="26" height="10" rx="3" fill="#222222" stroke="#555"/>
-<text x="94" y="971" font-size="13" fill="#222">黒：GND → アンプGND（a19 → h29）</text>
-<rect x="60" y="987" width="26" height="10" rx="3" fill="#222222" stroke="#555"/>
-<text x="94" y="997" font-size="13" fill="#222">黒：アンプGNDの列 → OLED GND（g29 → e27）</text>
-<rect x="60" y="1013" width="26" height="10" rx="3" fill="#2a9d44" stroke="#555"/>
-<text x="94" y="1023" font-size="13" fill="#222">緑：D22 → OLED SCK（a17 → e29）</text>
-<rect x="60" y="1039" width="26" height="10" rx="3" fill="#e6c200" stroke="#555"/>
-<text x="94" y="1049" font-size="13" fill="#222">黄：D21 → OLED SDA（a14 → e30）</text>
-<rect x="540" y="883" width="26" height="10" rx="3" fill="#9a9a9a" stroke="#555"/>
-<text x="574" y="893" font-size="13" fill="#222">灰：アンプ LRC → D25（h24 → j11）</text>
-<rect x="540" y="909" width="26" height="10" rx="3" fill="#1e88e5" stroke="#555"/>
-<text x="574" y="919" font-size="13" fill="#222">青：アンプ BCLK → D26（h25 → j10）</text>
-<rect x="540" y="935" width="26" height="10" rx="3" fill="#7b3fb0" stroke="#555"/>
-<text x="574" y="945" font-size="13" fill="#222">紫：アンプ DIN → D18（h26 → a11）</text>
+<text x="94" y="971" font-size="13" fill="#222">黒：アンプGNDの列 → OLED GND（g29 → e27）</text>
+<rect x="60" y="987" width="26" height="10" rx="3" fill="#2a9d44" stroke="#555"/>
+<text x="94" y="997" font-size="13" fill="#222">緑：D22 → OLED SCK（a17 → e29）</text>
+<rect x="60" y="1013" width="26" height="10" rx="3" fill="#e6c200" stroke="#555"/>
+<text x="94" y="1023" font-size="13" fill="#222">黄：D21 → OLED SDA（a14 → e30）</text>
+<rect x="60" y="1039" width="26" height="10" rx="3" fill="#9a9a9a" stroke="#555"/>
+<text x="94" y="1049" font-size="13" fill="#222">灰：アンプ LRC → D25（h24 → j11）</text>
+<rect x="540" y="883" width="26" height="10" rx="3" fill="#1e88e5" stroke="#555"/>
+<text x="574" y="893" font-size="13" fill="#222">青：アンプ BCLK → D26（h25 → j10）</text>
+<rect x="540" y="909" width="26" height="10" rx="3" fill="#7b3fb0" stroke="#555"/>
+<text x="574" y="919" font-size="13" fill="#222">紫：アンプ DIN → D18（h26 → a11）</text>
+<rect x="540" y="935" width="26" height="10" rx="3" fill="#ffffff" stroke="#555"/>
+<text x="574" y="945" font-size="13" fill="#222">白：D14 → さわるワイヤー①（j8）</text>
 <rect x="540" y="961" width="26" height="10" rx="3" fill="#8b5a2b" stroke="#555"/>
-<text x="574" y="971" font-size="13" fill="#222">茶：D16 → 抵抗①の はし（a8 → j22）</text>
-<rect x="540" y="987" width="26" height="10" rx="3" fill="#ff8a00" stroke="#555"/>
-<text x="574" y="997" font-size="13" fill="#222">オレンジ：D17 → 抵抗②の はし（a9 → j23）</text>
-<rect x="540" y="1013" width="26" height="10" rx="3" fill="#ffffff" stroke="#555"/>
-<text x="574" y="1023" font-size="13" fill="#222">白：D14 → さわるワイヤー①（j8）</text>
-<rect x="540" y="1039" width="26" height="10" rx="3" fill="#8b5a2b" stroke="#555"/>
-<text x="574" y="1049" font-size="13" fill="#222">茶：D27 → さわるワイヤー②（j9）</text>
+<text x="574" y="971" font-size="13" fill="#222">茶：D27 → さわるワイヤー②（j9）</text>
 <text x="965" y="202" text-anchor="end" font-size="15" font-weight="700" fill="#333">ESP32ボード（NodeMCU-32S）　アンテナ＝左、USB＝右</text>
 <rect x="404" y="623" width="14" height="14" rx="2" fill="#d62828" stroke="#fff" stroke-width="3"/><rect x="404" y="623" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
 <rect x="96" y="567" width="14" height="14" rx="2" fill="#d62828" stroke="#fff" stroke-width="3"/><rect x="96" y="567" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
@@ -674,14 +642,6 @@
 <rect x="656" y="623" width="14" height="14" rx="2" fill="#1e88e5" stroke="#fff" stroke-width="3"/><rect x="656" y="623" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
 <rect x="208" y="567" width="14" height="14" rx="2" fill="#7b3fb0" stroke="#fff" stroke-width="3"/><rect x="208" y="567" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
 <rect x="628" y="315" width="14" height="14" rx="2" fill="#7b3fb0" stroke="#fff" stroke-width="3"/><rect x="628" y="315" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
-<rect x="320" y="623" width="14" height="14" rx="2" fill="#8b5a2b" stroke="#fff" stroke-width="3"/><rect x="320" y="623" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
-<rect x="712" y="315" width="14" height="14" rx="2" fill="#8b5a2b" stroke="#fff" stroke-width="3"/><rect x="712" y="315" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
-<rect x="292" y="623" width="14" height="14" rx="2" fill="#ff8a00" stroke="#fff" stroke-width="3"/><rect x="292" y="623" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
-<rect x="684" y="315" width="14" height="14" rx="2" fill="#ff8a00" stroke="#fff" stroke-width="3"/><rect x="684" y="315" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
 <rect x="712" y="623" width="14" height="14" rx="2" fill="#ffffff" stroke="#fff" stroke-width="3"/><rect x="712" y="623" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
 <rect x="684" y="623" width="14" height="14" rx="2" fill="#8b5a2b" stroke="#fff" stroke-width="3"/><rect x="684" y="623" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
-<rect x="293" y="428" width="12" height="12" rx="2" fill="#aaa" stroke="#fff" stroke-width="3"/><rect x="293" y="428" width="12" height="12" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
-<rect x="265" y="428" width="12" height="12" rx="2" fill="#aaa" stroke="#fff" stroke-width="3"/><rect x="265" y="428" width="12" height="12" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
-<rect x="321" y="596" width="12" height="12" rx="2" fill="#aaa" stroke="#fff" stroke-width="3"/><rect x="321" y="596" width="12" height="12" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
-<rect x="293" y="596" width="12" height="12" rx="2" fill="#aaa" stroke="#fff" stroke-width="3"/><rect x="293" y="596" width="12" height="12" rx="2" fill="none" stroke="#333" stroke-width="1.5"/>
 </svg>
